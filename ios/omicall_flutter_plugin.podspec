@@ -17,7 +17,7 @@ A new Flutter project.
   s.public_header_files = 'Classes/*.h'
   s.ios.deployment_target = '13.0'
   # OmiKit is vendored (no CocoaPods Trunk dependency; Trunk goes read-only 2026-12-02).
-  # Vendored version: 1.12.3. Keep ios/omicall_flutter_plugin/Package.swift (SPM) in sync.
+  # Vendored version: 1.12.6. Keep ios/omicall_flutter_plugin/Package.swift (SPM) in sync.
   # Update with: scripts/update-omikit.sh <version>
   s.vendored_frameworks = 'Frameworks/OmiKit.xcframework'
   s.preserve_paths = 'Frameworks/OmiKit.xcframework'

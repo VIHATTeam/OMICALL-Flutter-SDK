@@ -12,7 +12,7 @@ enum OmiPhoneMaskMode {
   hideLastKeepFirst4,
 
   /// `hide_middle_keep_last`: 0987654321 → 0987***321 (web, Android).
-  /// iOS OmiKit 1.12.3 keeps 3 leading digits: 098****321.
+  /// iOS OmiKit (1.12.6) keeps 3 leading digits: 098****321.
   hideMiddleKeepLast,
 }
 

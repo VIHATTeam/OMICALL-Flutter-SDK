@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## 3.4.3 [15/12/2026]
+
+### Changed — Native SDK bump (no public API change, no bridge code change)
+- OMI Android SDK: `2.9.7` → `2.9.10`
+  - `2.9.10` — a late FCM push for a call already answered no longer rings or reopens the incoming-call screen; the incoming-call screen opened from the notification no longer shows an empty number or the previous caller when the INVITE arrives before the push; caller name, avatar, FCM token and the SIP `Authorization` response are masked in SDK logs.
+  - `2.9.9` — call log upload no longer rejected by the server when the remote number is empty; a rejected upload is reported as failed.
+  - `2.9.8` — Android 15+: incoming call UI now shows when the app is in background (notification always posted); no double ringtone (silent notification channel `<id>_silent`); no 38 s SIP stack start when the network blocks STUN; `android.hardware.telephony` is `required="false"`. `CALL_STATE_CHANGED` disconnected events of outgoing calls carry `rang`, `ms_to_final`, `sip_reason`, `q850_cause` to tell the kinds of 480 apart.
+- iOS OmiKit: `1.12.3` → `1.12.6` (CocoaPods vendored framework and SPM `from: "1.12.6"`)
+  - `1.12.6` — answered call with no audio: the SDK reopens the sound device ~4 s after connect if it is closed; login and device registration no longer wait 2–8 s per API request; SIP auth values, SRTP keys and tokens are masked in logs; Release builds print only warnings/errors to the console.
+  - `1.12.5` — with phone masking on, incoming calls use the masked number as the CallKit handle, so iPhone Recents no longer reveals the real number. Calling back from Recents dials the masked number: let users call back from the app's history.
+  - `1.12.4` — clearer push log entries (`[PUSH-NO-INVITE]` with cause, `[PUSH-REJECTED]` with reason).
+
 ## 3.4.2 [17/11/2026]
 
 ### Changed — Android SDK `2.9.5` → `2.9.7` (no public API change)

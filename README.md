@@ -13,9 +13,9 @@ The most important part of the framework is :
 
 | Component | Version |
 |---|---|
-| omicall_flutter_plugin | 3.4.2 |
-| Android OmiSDK (`io.omicrm.vihat:omi-sdk`) | 2.9.7 |
-| iOS OmiKit | 1.12.3 (CocoaPods or Swift Package Manager) |
+| omicall_flutter_plugin | 3.4.3 |
+| Android OmiSDK (`io.omicrm.vihat:omi-sdk`) | 2.9.10 |
+| iOS OmiKit | 1.12.6 (CocoaPods or Swift Package Manager) |
 | Android minimum | minSdk 24, compileSdk 35 |
 | iOS minimum | 13.0 |
 
@@ -51,7 +51,7 @@ Install via pubspec.yaml:
 
 ```yaml
 dependencies:
-  omicall_flutter_plugin: ^3.4.2
+  omicall_flutter_plugin: ^3.4.3
 ```
 
 Minimum setup:
@@ -658,7 +658,7 @@ The plugin supports both, with the same OmiKit version:
   so `pod install` does not fetch OmiKit from CocoaPods Trunk (Trunk becomes read-only on 2026-12-02).
 - **Swift Package Manager** (Flutter's upcoming default): Flutter takes
   `ios/omicall_flutter_plugin/Package.swift`, which pulls OmiKit from
-  `https://github.com/VIHATTeam/OmiKit.git` (1.12.x, from 1.12.3).
+  `https://github.com/VIHATTeam/OmiKit.git` (1.12.x, from 1.12.6).
 
 ##### 📦 Install with Swift Package Manager
 
@@ -1171,6 +1171,9 @@ Four masking modes (example number `0987654321`):
 
 Internal extensions are not masked (Android: numbers of up to 8 characters; iOS: numbers shorter
 than 7 digits).
+
+On iOS the iPhone Recents list also shows the masked number, so calling back from Recents dials the
+masked number and cannot reach the caller. Let users call back from your app's own call history.
 
 **Default: full numbers are shown** (`enabled: false`). If you do not mask, you do not need to call
 anything.
@@ -1757,8 +1760,17 @@ OmicallClient.instance.callStateChangeEvent.listen((action) {
   "transactionId": String,  // iOS: every event; Android: on CONFIRMED
   // When status == disconnected (6):
   "code_end_call": int,     // SIP/OMI end reason code — see Call End Codes table
+  // Android, outgoing calls only (2.9.8+): tell the kinds of 480 apart
+  "rang": bool,             // a 18x (ringing/progress) arrived before the end
+  "ms_to_final": int,       // ms from INVITE to the final response (-1 if unknown)
+  "sip_reason": String,     // reason phrase of the final response
+  "q850_cause": int,        // Q.850 cause from the Reason header (-1 if none)
 }
 ```
+
+> 480 + `rang == false` + `ms_to_final` < ~2000 → the PBX refused the call (check the outbound
+> number / config); 480 + `rang == true` + ≥ ~20 s → no answer; 480 + `rang == true`, shorter →
+> callee temporarily unreachable.
 
 > **DISCONNECTED arrives twice on iOS**: once with the call info + `code_end_call`, and once from
 > the SDK teardown as `{status: 6, message, codeEndCall}`. Android sends it once. Handle
